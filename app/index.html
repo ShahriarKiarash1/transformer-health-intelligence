@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Transformer Health Intelligence</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="frame">
+
+  <header id="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22"><path d="M13 2 4.5 13.2h5.2L10 22l8.6-11.6h-5.3L13 2Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      </div>
+      <div>
+        <h1>Transformer Health Intelligence</h1>
+        <p class="sub" id="subtitle">AI-assisted dissolved gas analysis · early fault trajectory detection</p>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="asset-chip">
+        <span class="asset-id" id="assetId">TX-1047</span>
+        <span class="asset-line" id="assetLine">345/138 kV · 448 MVA autotransformer</span>
+      </div>
+      <span class="badge-synth" id="synthBadge">Synthetic demonstration data</span>
+    </div>
+  </header>
+
+  <main id="mainGrid">
+    <section class="card" id="triCard">
+      <div class="card-head">
+        <span class="eyebrow">Duval Triangle 1 · CH₄ / C₂H₄ / C₂H₂</span>
+        <div class="card-head-right">
+          <span id="aiBadge" class="ai-badge" hidden><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2z" fill="currentColor"/></svg>AI projection</span>
+          <button id="infoBtn" class="icon-btn" aria-label="Region legend" title="Region legend">?</button>
+        </div>
+      </div>
+      <div id="triWrap">
+        <svg id="triSvg" role="img" aria-label="Duval triangle diagnostic chart"></svg>
+        <div id="playHint">Press <b>play</b> to replay 4.6 years of operating history</div>
+        <div id="legendOverlay" hidden>
+          <div class="legend-head"><span class="eyebrow">Diagnostic regions</span><button id="legendClose" class="icon-btn" aria-label="Close legend">×</button></div>
+          <ul id="legendList"></ul>
+        </div>
+      </div>
+    </section>
+
+    <aside id="sideCol">
+      <section class="card" id="statusCard">
+        <div class="card-head"><span class="eyebrow">Current status</span><span id="modeChip" class="mode-chip">History</span></div>
+        <div class="status-date mono" id="statusDate">—</div>
+        <div class="status-row">
+          <span class="risk-badge" id="riskBadge">Normal</span>
+          <span class="phase-label" id="phaseLabel">Stable operation</span>
+        </div>
+        <div class="region-line">
+          <span class="region-code mono" id="regionCode">T1</span>
+          <span class="region-name" id="regionName">Thermal fault &lt; 300 °C</span>
+        </div>
+        <p class="region-desc" id="regionDesc"></p>
+      </section>
+
+      <section class="card" id="gasCard">
+        <div class="card-head"><span class="eyebrow">Duval gases</span><span class="unit-hint mono">ppm in oil</span></div>
+        <div class="gas-rows" id="gasRows"></div>
+        <div class="gas-foot mono" id="gasFoot"></div>
+      </section>
+
+      <section class="card" id="aiCard">
+        <div class="card-head"><span class="eyebrow">AI interpretation</span></div>
+        <p id="interpText" class="interp"></p>
+        <div id="forecastBlock" hidden>
+          <div class="prob-title">Projected region · <span id="probHorizon" class="mono"></span></div>
+          <div id="probBars"></div>
+        </div>
+        <div class="model-chip mono" id="modelChip"></div>
+      </section>
+    </aside>
+  </main>
+
+  <footer id="bottomDock">
+    <div id="trendWrap">
+      <svg id="trendSvg" role="img" aria-label="Gas concentration trend chart"></svg>
+    </div>
+
+    <div id="timeline">
+      <div id="tlTrack">
+        <div id="tlSegments"></div>
+        <div id="tlVeil"></div>
+        <div id="tlEvents"></div>
+      </div>
+      <input type="range" id="scrubber" min="0" max="100" step="0.5" value="0" aria-label="Timeline scrubber">
+      <div id="tlYears" class="mono"></div>
+    </div>
+
+    <div id="controls">
+      <div class="ctl-left">
+        <button id="restartBtn" class="ctl-btn" aria-label="Restart" title="Restart">
+          <svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 5V2L7 6l5 4V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z" fill="currentColor"/></svg>
+        </button>
+        <button id="playBtn" class="ctl-btn primary" aria-label="Play" title="Play / pause (space)">
+          <svg id="playIcon" viewBox="0 0 24 24" width="18" height="18"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+          <svg id="pauseIcon" viewBox="0 0 24 24" width="18" height="18" hidden><path d="M7 5h4v14H7zm6 0h4v14h-4z" fill="currentColor"/></svg>
+        </button>
+        <div class="speed-group" role="group" aria-label="Playback speed">
+          <button class="speed-btn active" data-speed="1">1×</button>
+          <button class="speed-btn" data-speed="2">2×</button>
+          <button class="speed-btn" data-speed="4">4×</button>
+        </div>
+      </div>
+      <div class="ctl-right">
+        <span id="dockPhase" class="dock-phase"></span>
+        <span id="dockDate" class="dock-date mono">—</span>
+      </div>
+    </div>
+  </footer>
+
+</div>
+<script src="main.js"></script>
+</body>
+</html>
